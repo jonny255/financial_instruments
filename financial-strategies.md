@@ -102,6 +102,16 @@ IXP:    $240.11 Memecoin: $168.07 APY: 27  RoR:
 
 
 
+6x 3090's, I could expect 0.62 per gpu/24hrs in revenue. That's $18.6/mo or $118/mo for all 6gpus
+
+
+3090
+
+
+
+
+
+
 
 
 

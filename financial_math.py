@@ -413,7 +413,7 @@ class main:
                                         appliances = {"fridge" : "1D = (.138 * kwh) * 8"}
                                         kitchen = {"coffee = ((kwm * 1.5) * 7.5minutes of use) = 0.1875kwh", "microwave = ((ratem * 1.5) * 7.5minutes of use) = 0.1875kwh"}
                                         homelab = {"homelab" : "(.35 * kwh) * 24"}      # At baseline, ~230Wh for 3560 SW, 80 for R630
-                                        ac = {"window unit in office" : "(1.1 * kwh) * 'x'"}
+                                        ac = {"window unit in office" : "(1.1 * kwh) * 'x'"} # 1.1 drops to 900-950 when cool outside or sprayed with mist
                                         misc = {
                                         "4AH EGO Batt" : "224Wh",
                                         "6AH EGO Batt" : "336Wh", # 560Wh for both 4ah & 6ah batteries
@@ -470,6 +470,67 @@ class main:
 
                                         """
         
+                                def free_cashflow(self):
+                                # Set-and-forget / passive-income / minimal maintenance required beyond initial setup
+                                        def variables():
+                                                Baseline_Continuous_Power_Generation_Goal = "500"
+                                                Dry_foraged_firewood = "4 kWh/kg"
+                                                thermal_heat_needed = "4.1 kWh"         # To match BCPGG value above
+                                                RTX3090_Wattage_Required = "330"
+                                                power_wattage_per_gpu = "330W"          # Tack on another 80-90W for the computer itself for a total of about ~380-420W
+                                                power_wattage_all6_gpu = "1980W"        # Not including server overhead
+                                                Custom_Server_Build_Baseline_Power = "90"
+                                                Dell_PowerEdge_R610_Baseline_Power = "140"
+
+                                        def calculation_algorithm():
+                                                #       CRG     ->      INTR    ->      PROFIT  ->      REV
+                                                calculation_algorithm = []
+                                                CRG = ""
+                                                Intr = ""
+
+
+
+                                        def mining_market_demand_coins():
+                                                Continuous_Revenue_Generation = True
+                                                Interruptible = True
+                                                Revenue_mining_single_1h = "0.0258"
+                                                Revenue_mining_single_24h = "0.62"
+                                                Revenue_mining_single_30d = "18.6"
+                                                Revenue_mining_single_90d = "55.8"
+                                                Revenue_mining_single_180d = "111.6"
+                                                Revenue_mining_all6_1h = "0.155"
+                                                Revenue_mining_all6_24h = "3.72"
+                                                Revenue_mining_all6_30d = "111.6"
+                                                Revenue_mining_all6_90d = "334.8"
+                                                Revenue_mining_all6_180d = "669.6"
+
+                                                verdict = "18.6/mo for 500W"
+
+                                        def vast_ai():  # Not truly free cashflow; requires regular checkups
+                                                Continuous_Revenue_Generation = False
+                                                Interruptible = False
+                                                Revenue_single_1h = "0.15"
+                                                Revenue_single_24h = "3.60"
+                                                Revenue_single_30d = "108"
+                                                Revenue_single_90d = "324"
+                                                Revenue_single_180d = "648"
+                                                Revenue_all6_1h = "0.90"
+                                                Revenue_all6_24h = "21.6"
+                                                Revenue_all6_30d = "648"
+                                                Revenue_all6_90d = "1,944"
+                                                Revenue_all6_180d = "3,888"
+
+                                        def district_heating_and_cooling():
+                                                resell_electricity_to_neighbors = "0.05/kWh"
+                                                Unlimited_Heating_flat_rate = "$20/mo" # Approx 10,000 BTUs/hr worth of heat provided
+                                                Unmetered_Cooling_flat_rate = "$3/day depending on supply" # Approx 10,000 BTUs/hr worth of cooling provided
+
+                                        # Look into R&D for storing energy into liquid for long-term storage (months)
+                                        
+                                        # What other stuff could I do to sell electricity?
+                                        # Micro VPC business will be its own thing
+                                        # 
+
 
 
                         def fuel():
@@ -483,7 +544,7 @@ class main:
                                 plants = ""
                                 electricity_usage = ""  # For greenhouse
                                 farmersmarket = ""
-                        
+
                         def coupon_tracker():
                                 groceries = ""
 
@@ -503,12 +564,17 @@ class main:
                                         # above calc=$9.72 saved/mo, or 76kwh (2.53kwh/day)
                                         # write formula to estimate btu-equivalent saved? free? removed by using water? (ac also feels slightly cooler when misted, so want to get an idea from a BTU being moved perspective and not just kwh difference)
                                         # find COP before and after being misted
-                                        # e
+                                        # I supposed based on amt evaporated, we could calculate BTU evap'd, which = BTU's assisted?
                         
 
                         def cellular_service():
                                 mains = ["T-Mobile", "AT&T", "Verizon"]
                                 alternatives = ["Mint (T-Mobile)", "cricket (AT&T)", "vongage?", "Metro"]
+                        
+                        def pet_costs():
+                                flea_tick_prevention_meds = 30
+                                food = 30
+                                insurance = 0
 
 
 
@@ -520,6 +586,8 @@ class main:
                                 debit_fee = 0.00
                                 checking_fee = 0.00
                                 credit_card_fee = 0.02
+                                cancellation_charge = 0.00
+                                reconnection_charge = 24 | 46   # Next day vs same day
                         
                                 # T-Mobile
                         def phone_provider():
@@ -532,6 +600,7 @@ class main:
                                 debit_fee = 0.00
                                 checking_fee = 0.00
                                 credit_card_fee = 0.02
+                                reconnection_charge = 24 | 46   # Next day vs same day
 
                                 # AT&T
                         def internet_provider():
@@ -660,20 +729,27 @@ class main:
         #                USDT : 50%
         #                AAVE : 5%
                 ]
-"""
+
                 # define synthetic CDO
         def CDO_synthetic(self):
+                CDO = ""
                 asset_to_stake = CDO
-                self.convert(asset_to_stake)
+        #        self.convert(asset_to_stake)
                 # Use this CDO as a currency, and then stake it on eth; or could I create my own coin
                 # that IS the CDO, have it ETH based, and then could I stake that for stETH and then
                 # borrow USDC against that stETH?
-"""
+                # Using inflation/negative interest to pay off debt
 
 
+# Using free electricity to generate cashflow.
+#
+# - Golem
+# - Crypto mining
+# - 
+
+# Stack it based on efficiency of $$$/KWH               or maybe also sort it by 24hr service/interruptibility?
 
 
-        # Using inflation/negative interest to pay off debt
 
 
 

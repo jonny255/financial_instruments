@@ -387,8 +387,29 @@
                 "APY"   : "1.91"
             }
         }
-    ]
+    ],
 
+
+    "3090_gpu_card_strategies_financial_tiers" :
+    [
+        {
+            "mining_market_demand_coins" : {
+                "power_wattage_per_gpu" : "330W",
+                "Revenue_mining_single_1h" : "0.0258",
+                "Revenue_mining_single_24h" : "0.62",
+                "Revenue_mining_single_30d" : "18.6",
+                "Revenue_mining_all6_1h" : "0.155",
+                "Revenue_mining_all6_24h" : "3.72",
+                "Revenue_mining_all6_30d" : "111.6"
+            },
+            "vast.ai" : {
+                "single_1h" : "0.15",
+                "single_24h" : "3.60",
+                "single_30d" : "111.6"
+            }
+
+        }
+    ]
 
 
 
