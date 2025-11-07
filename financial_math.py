@@ -523,13 +523,15 @@ class main:
                                         def district_heating_and_cooling():
                                                 resell_electricity_to_neighbors = "0.05/kWh"
                                                 Unlimited_Heating_flat_rate = "$20/mo" # Approx 10,000 BTUs/hr worth of heat provided
-                                                Unmetered_Cooling_flat_rate = "$3/day depending on supply" # Approx 10,000 BTUs/hr worth of cooling provided
+                                                Unmetered_Cooling_flat_rate = "=<$3/day depending on supply" # Approx 10,000 BTUs/hr worth of cooling provided
 
-                                        # Look into R&D for storing energy into liquid for long-term storage (months)
+                                        # Look into R&D for storing energy into liquid for long-term storage (months/seasons)
                                         
                                         # What other stuff could I do to sell electricity?
                                         # Micro VPC business will be its own thing
-                                        # 
+                                        # Mobile EV charging definitely has some friction I can't yet resolve (like fast charger, beyond 240V residential charger)
+                                        # One thing I'm thinking about is the emergency electricity during natural disasters. But better/cheaper to have my own power stations, and then ways to quickly recharge them/transfer energy to them so I could service entire neighborhoods within a short period of time.
+                                        
 
 
 
